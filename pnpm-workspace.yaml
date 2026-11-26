@@ -3,8 +3,8 @@ packages:
 
 strictPeerDependencies: true
 overrides:
-  source-map-resolve@0.6.0>decode-uri-component: 0.2.2
-  vue-metamorph@3.3.4>glob: 11.1.0
+  source-map-resolve@0.6.0>decode-uri-component: ^0.5.1
+  vue-metamorph@3.3.4>glob: ^14.0.2
   vitepress@1.6.4>vite: 6.4.6
   glob@>=9.0.0 <=14.0.1: ^14.0.2
   '@vitest/eslint-plugin': 1.6.22
@@ -18,6 +18,17 @@ overrides:
   tinypool@<=2.1.0: ^2.1.1
   undici@>=7.28.0 <7.29.1: ^7.29.1
   brace-expansion@>=4.0.0 <5.0.9: ^5.0.12
+  brace-expansion@<1.1.21: ^1.1.21
+  '@esbuild-kit/core-utils>esbuild': ^0.25.12
+  # @cloudflare/vitest-pool-workers@0.18.8 hard-pinned zod 3.25.76 (latest zod
+  # 3.x; no 3.x release is patched for GHSA-mrhx-c7xc-m3w5). Bumped the pool to
+  # 0.23.0, which pins zod 4.4.3 (still <4.6.6) instead; scope the fix to it.
+  # A blanket `zod@<4.6.6` override also forces shadcn-vue's own zod ^3.25.76
+  # dependency to v4, which breaks the shadcn-vue CLI (`rawConfigSchema
+  # .deepPartial is not a function` — zod 3-only API). shadcn-vue is used
+  # manually to manage app/components/ui/**, and there is no patched zod 3.x
+  # release, so that chain's high (GHSA-mrhx-c7xc-m3w5) is left unfixed.
+  '@cloudflare/vitest-pool-workers>zod': ^4.6.7
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
@@ -28,6 +39,11 @@ allowBuilds:
   vue-demi: true
   workerd: true
 minimumReleaseAgeExclude:
-  - '@nuxtjs/i18n@10.4.1'
+  - '@nuxtjs/i18n@10.4.1 || 10.7.0'
   - eslint@10.7.0
   - virtua@0.49.3
+  - '@lucide/vue@1.81.0'
+  - '@tanstack/form-core@1.33.6'
+  - '@tanstack/vue-form@1.33.6'
+  - '@types/node@26.6.11'
+  - vite@8.4.0
