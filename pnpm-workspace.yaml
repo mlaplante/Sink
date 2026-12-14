@@ -20,7 +20,7 @@ overrides:
   brace-expansion@>=4.0.0 <5.0.9: ^5.0.12
   brace-expansion@<1.1.21: ^1.1.21
   '@esbuild-kit/core-utils>esbuild': ^0.25.12
-  # @cloudflare/vitest-pool-workers@0.18.8 hard-pinned zod 3.25.76 (latest zod
+  # @cloudflare/vitest-pool-workers@0.18.8 (now @cloudflare/vitest-plugin) hard-pinned zod 3.25.76 (latest zod
   # 3.x; no 3.x release is patched for GHSA-mrhx-c7xc-m3w5). Bumped the pool to
   # 0.23.0, which pins zod 4.4.3 (still <4.6.6) instead; scope the fix to it.
   # A blanket `zod@<4.6.6` override also forces shadcn-vue's own zod ^3.25.76
@@ -28,7 +28,7 @@ overrides:
   # .deepPartial is not a function` — zod 3-only API). shadcn-vue is used
   # manually to manage app/components/ui/**, and there is no patched zod 3.x
   # release, so that chain's high (GHSA-mrhx-c7xc-m3w5) is left unfixed.
-  '@cloudflare/vitest-pool-workers>zod': ^4.6.7
+  '@cloudflare/vitest-plugin>zod': ^4.6.7
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
